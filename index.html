@@ -1,33 +1,42 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculator</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="javascript.js" defer></script>
-</head>
-<body>
-    <div id="container">
-        <div id="display">123</div> <!--Dummy text for testing-->
-        <div id="buttons">
-            <button id="clear">Clear</button>
-            <button class="operator" data-op="/">÷</button>
-            <button class="digit">7</button>
-            <button class="digit">8</button>
-            <button class="digit">9</button>
-            <button class="operator" data-op="*">×</button>
-            <button class="digit">4</button>
-            <button class="digit">5</button>
-            <button class="digit">6</button>
-            <button class="operator" data-op="-">−</button>
-            <button class="digit">1</button>
-            <button class="digit">2</button>
-            <button class="digit">3</button>
-            <button class="operator" data-op="+">+</button>
-            <button class="digit">0</button>
-            <button id="equal">=</button>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Calculator</title>
+        <link rel="stylesheet" href="style.css" />
+        <script src="javascript.js" defer></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=VT323&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+    <body>
+        <div id="container">
+            <div id="display">12345</div>
+            <!--Dummy text for testing-->
+            <div id="buttons">
+                <button id="clear">Clear</button>
+                <button id="backspace">&#9003;</button>
+                <button class="operator" data-op="/">÷</button>
+                <button class="digit">7</button>
+                <button class="digit">8</button>
+                <button class="digit">9</button>
+                <button class="operator" data-op="*">×</button>
+                <button class="digit">4</button>
+                <button class="digit">5</button>
+                <button class="digit">6</button>
+                <button class="operator" data-op="-">−</button>
+                <button class="digit">1</button>
+                <button class="digit">2</button>
+                <button class="digit">3</button>
+                <button class="operator" data-op="+">+</button>
+                <button class="digit" id="zero">0</button>
+                <button id="decimal">.</button>
+                <button id="equal">=</button>
+            </div>
         </div>
-    </div>
-</body>
+    </body>
 </html>
