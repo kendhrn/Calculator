@@ -36,4 +36,3 @@ function operate(op, a, b) {
             break;
     }
 }
-
