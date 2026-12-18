@@ -74,18 +74,32 @@ button:active {
     background-color: darkblue;
 }
 
-#clear:hover,
-#equal:hover {
-    background-color: green;
+#clear:hover {
+    background-color: red;
 }
 
-#clear:active,
+#equal:hover {
+    background-color: blue;
+}
+
+#clear:active {
+    background-color: darkred;
+}
+
 #equal:active {
-    background-color: limegreen;
+    background-color: darkturquoise;
 }
 
 .operator {
     background-color: darkorange;
+}
+
+.operator:hover {
+    background-color: gold;
+}
+
+.operator:active {
+    background-color: orange;
 }
 
 #clear,
