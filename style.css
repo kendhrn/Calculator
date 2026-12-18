@@ -30,8 +30,8 @@ body {
     align-items: center;
     font-size: 70px;
     font-family: "VT323", monospace;
-    color: rgb(60, 60, 60);
-    background-color: white;
+    color: white;
+    background-color: rgb(60, 60, 60);
     height: 80px;
     border-radius: 10px;
     margin-bottom: 15px;
