@@ -47,8 +47,8 @@ function operate(op, a, b) {
 
 //function to append digit pressed
 function appendDigit(event) {
-    if(result!==""){
-        clearCalculation();  
+    if (result !== "") {
+        clearCalculation();
     }
     if (!operator) {
         firstNumber += event.target.textContent;
@@ -66,6 +66,21 @@ function displayCalc(value) {
 //function to store the operator pressed (from its data-op attribute)
 function appendOperator(event) {
     operator = event.target.dataset.op;
+}
+
+function calculate() {
+    if (!(operator && firstNumber && secondNumber)) {
+        return;
+    }
+    result = operate(operator, Number(firstNumber), Number(secondNumber));
+    if (result === undefined) {
+        displayCalc("Not today:)");
+        clearCalculation();
+    } else {
+        if (!Number.isInteger(result))
+            result = Math.round(result * 100000) / 100000;
+        displayCalc(result);
+    }
 }
 
 //function to reset all calculation values to their starting state
@@ -87,20 +102,7 @@ operatorsBtn.forEach((button) => {
 });
 
 //calculate and display the result when = is pressed
-equalBtn.addEventListener("click", () => {
-    if (!(operator && firstNumber && secondNumber)) {
-        return;
-    }
-    result = operate(operator, Number(firstNumber), Number(secondNumber));
-    if (result === undefined) {
-        displayCalc("Not today:)");
-        clearCalculation();
-    } else {
-        if (!Number.isInteger(result))
-            result = Math.round(result * 100000) / 100000;
-        displayCalc(result);
-    }
-});
+equalBtn.addEventListener("click", calculate);
 
 //reset the calculator and show 0 when Clear is pressed
 clearBtn.addEventListener("click", () => {
