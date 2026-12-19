@@ -175,3 +175,28 @@ backspaceBtn.addEventListener("click", () => {
 });
 
 decimalBtn.addEventListener("click", decimal);
+document.addEventListener("keydown", (event) => {
+    const key = event.key;
+
+    if ("0123456789".includes(key)) {
+        const digitBtn = [...digitsBtn].find(
+            (button) => button.textContent === key,
+        );
+        digitBtn.click();
+    } else if (["+", "-", "*", "/"].includes(key)) {
+        event.preventDefault();
+        const operatorBtn = [...operatorsBtn].find(
+            (button) => button.dataset.op === key,
+        );
+        operatorBtn.click();
+    } else if (key === ".") {
+        decimalBtn.click();
+    } else if (key === "Enter" || key === "=") {
+        event.preventDefault();
+        equalBtn.click();
+    } else if (key === "Backspace") {
+        backspaceBtn.click();
+    } else if (key === "Escape") {
+        clearBtn.click();
+    }
+});
