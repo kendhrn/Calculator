@@ -91,19 +91,27 @@ function calculate() {
     }
 }
 
-function decimal(){
+function decimal() {
     if (result !== "") {
         clearCalculation();
     }
     if (!operator) {
-        if(firstNumber.includes(".")) return;
-        firstNumber += ".";
+        if (firstNumber.includes(".")) return;
+        if (firstNumber === "") {
+            firstNumber = "0.";
+        } else {
+            firstNumber += ".";
+        }
         displayCalc(firstNumber);
     } else {
-        if(secondNumber.includes(".")) return;
-        secondNumber += ".";
+        if (secondNumber.includes(".")) return;
+        if (secondNumber === "") {
+            secondNumber = "0.";
+        } else {
+            secondNumber += ".";
+        }
         displayCalc(secondNumber);
-    }    
+    }
 }
 
 //function to reset all calculation values to their starting state
@@ -151,4 +159,4 @@ backspaceBtn.addEventListener("click", () => {
     }
 });
 
-decimalBtn.addEventListener("click",decimal);
+decimalBtn.addEventListener("click", decimal);
