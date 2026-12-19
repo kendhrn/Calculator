@@ -3,6 +3,7 @@ const display = document.querySelector("#display");
 const operatorsBtn = document.querySelectorAll(".operator");
 const equalBtn = document.querySelector("#equal");
 const clearBtn = document.querySelector("#clear");
+const backspaceBtn = document.querySelector("#backspace");
 
 let firstNumber = "";
 let operator = "";
@@ -114,4 +115,22 @@ equalBtn.addEventListener("click", calculate);
 clearBtn.addEventListener("click", () => {
     clearCalculation();
     displayCalc(0);
+});
+
+backspaceBtn.addEventListener("click", () => {
+    if (result !== "") {
+        return;
+    }
+    if (secondNumber) {
+        secondNumber = secondNumber.slice(0, -1);
+        displayCalc(secondNumber);
+        if (secondNumber === "") displayCalc(0);
+    } else if (operator) {
+        operator = "";
+        displayCalc(firstNumber);
+    } else if (firstNumber) {
+        firstNumber = firstNumber.slice(0, -1);
+        displayCalc(firstNumber);
+        if (firstNumber === "") displayCalc(0);
+    }
 });
