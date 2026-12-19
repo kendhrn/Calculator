@@ -2,6 +2,7 @@ const digitsBtn = document.querySelectorAll(".digit");
 const display = document.querySelector("#display");
 const operatorsBtn = document.querySelectorAll(".operator");
 const equalBtn = document.querySelector("#equal");
+const clearBtn = document.querySelector("#clear");
 
 let firstNumber = "";
 let operator = "";
@@ -26,6 +27,7 @@ function divide(a, b) {
     return a / b;
 }
 
+//function to call the matching math function for the operator
 function operate(op, a, b) {
     switch (op) {
         case "+":
@@ -58,20 +60,37 @@ function displayCalc(value) {
     display.textContent = value;
 }
 
+//function to store the operator pressed (from its data-op attribute)
 function appendOperator(event) {
     operator = event.target.dataset.op;
 }
 
-//loop over the content inside nodeList
+//function to reset all calculation values to their starting state
+function clearCalculation() {
+    firstNumber = "";
+    secondNumber = "";
+    operator = "";
+    result = "";
+}
+
+//add a click listener to each digit button
 digitsBtn.forEach((button) => {
     button.addEventListener("click", appendDigit);
 });
 
+//add a click listener to each operator button
 operatorsBtn.forEach((button) => {
     button.addEventListener("click", appendOperator);
 });
 
+//calculate and display the result when = is pressed
 equalBtn.addEventListener("click", () => {
     result = operate(operator, Number(firstNumber), Number(secondNumber));
     displayCalc(result);
+});
+
+//reset the calculator and show 0 when Clear is pressed
+clearBtn.addEventListener("click", () => {
+    clearCalculation();
+    displayCalc(0);
 });
