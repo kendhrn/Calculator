@@ -4,6 +4,8 @@ A browser calculator built with plain HTML, CSS and JavaScript. It handles the f
 
 **Live demo:** https://kendhrn.github.io/Calculator/
 
+![Calculator showing the result of 12 + 7 − 1 = 18](images/screenshot.png)
+
 ## Features
 
 - Addition, subtraction, multiplication and division
@@ -97,5 +99,7 @@ Calculator/
 ├── index.html      # Calculator layout: display and buttons
 ├── style.css       # Styling (CSS Grid keypad, VT323 display font)
 ├── javascript.js   # Math functions, state and event handling
+├── images/
+│   └── screenshot.png
 └── README.md
 ```
