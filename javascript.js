@@ -66,7 +66,8 @@ function displayCalc(value) {
     updateDecimalButton();
 }
 
-//function to store the operator pressed (from its data-op attribute)
+//function to store the operator pressed (from its data-op attribute),
+//evaluating the previous pair first when chaining (e.g. 12 + 7 -)
 function appendOperator(event) {
     if (operator && firstNumber && secondNumber) {
         calculate();
@@ -78,6 +79,7 @@ function appendOperator(event) {
     updateDecimalButton();
 }
 
+//function to evaluate the current operation, handle divide by zero and round the result
 function calculate() {
     if (!(operator && firstNumber && secondNumber)) {
         return;
@@ -93,6 +95,7 @@ function calculate() {
     }
 }
 
+//function to add a decimal point (only one per number, "0." if the number is empty)
 function decimal() {
     if (result !== "") {
         clearCalculation();
@@ -120,6 +123,7 @@ function decimal() {
     }
 }
 
+//function to disable the decimal button when the current number already has a dot
 function updateDecimalButton() {
     if (result !== "") decimalBtn.disabled = false;
     else if (!operator) {
@@ -156,6 +160,7 @@ clearBtn.addEventListener("click", () => {
     displayCalc(0);
 });
 
+//remove the last character of the current number when backspace is pressed
 backspaceBtn.addEventListener("click", () => {
     if (result !== "") {
         return;
@@ -174,7 +179,10 @@ backspaceBtn.addEventListener("click", () => {
     }
 });
 
+//add a decimal point when . is pressed
 decimalBtn.addEventListener("click", decimal);
+
+//handle keyboard input by clicking the matching button
 document.addEventListener("keydown", (event) => {
     const key = event.key;
 
