@@ -65,7 +65,13 @@ function displayCalc(value) {
 
 //function to store the operator pressed (from its data-op attribute)
 function appendOperator(event) {
+    if (operator && firstNumber && secondNumber) {
+        calculate();
+        firstNumber = String(result);
+        secondNumber = "";
+    }
     operator = event.target.dataset.op;
+    result = "";
 }
 
 function calculate() {
