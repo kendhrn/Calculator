@@ -59,11 +59,16 @@ button {
     cursor: pointer;
 }
 
-button:hover {
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button:hover:not(:disabled) {
     background-color: green;
 }
 
-button:active {
+button:active:not(:disabled) {
     background-color: limegreen;
 }
 

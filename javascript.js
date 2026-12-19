@@ -63,6 +63,7 @@ function appendDigit(event) {
 //function to display digits and calculation results
 function displayCalc(value) {
     display.textContent = value;
+    updateDecimalButton();
 }
 
 //function to store the operator pressed (from its data-op attribute)
@@ -74,6 +75,7 @@ function appendOperator(event) {
     }
     operator = event.target.dataset.op;
     result = "";
+    updateDecimalButton();
 }
 
 function calculate() {
@@ -96,7 +98,9 @@ function decimal() {
         clearCalculation();
     }
     if (!operator) {
-        if (firstNumber.includes(".")) return;
+        if (firstNumber.includes(".")) {
+            return;
+        }
         if (firstNumber === "") {
             firstNumber = "0.";
         } else {
@@ -104,13 +108,24 @@ function decimal() {
         }
         displayCalc(firstNumber);
     } else {
-        if (secondNumber.includes(".")) return;
+        if (secondNumber.includes(".")) {
+            return;
+        }
         if (secondNumber === "") {
             secondNumber = "0.";
         } else {
             secondNumber += ".";
         }
         displayCalc(secondNumber);
+    }
+}
+
+function updateDecimalButton() {
+    if (result !== "") decimalBtn.disabled = false;
+    else if (!operator) {
+        decimalBtn.disabled = firstNumber.includes(".");
+    } else {
+        decimalBtn.disabled = secondNumber.includes(".");
     }
 }
 
