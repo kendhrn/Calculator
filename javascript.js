@@ -4,6 +4,7 @@ const operatorsBtn = document.querySelectorAll(".operator");
 const equalBtn = document.querySelector("#equal");
 const clearBtn = document.querySelector("#clear");
 const backspaceBtn = document.querySelector("#backspace");
+const decimalBtn = document.querySelector("#decimal");
 
 let firstNumber = "";
 let operator = "";
@@ -90,6 +91,21 @@ function calculate() {
     }
 }
 
+function decimal(){
+    if (result !== "") {
+        clearCalculation();
+    }
+    if (!operator) {
+        if(firstNumber.includes(".")) return;
+        firstNumber += ".";
+        displayCalc(firstNumber);
+    } else {
+        if(secondNumber.includes(".")) return;
+        secondNumber += ".";
+        displayCalc(secondNumber);
+    }    
+}
+
 //function to reset all calculation values to their starting state
 function clearCalculation() {
     firstNumber = "";
@@ -134,3 +150,5 @@ backspaceBtn.addEventListener("click", () => {
         if (firstNumber === "") displayCalc(0);
     }
 });
+
+decimalBtn.addEventListener("click",decimal);
