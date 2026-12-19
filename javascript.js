@@ -47,6 +47,9 @@ function operate(op, a, b) {
 
 //function to append digit pressed
 function appendDigit(event) {
+    if(result!==""){
+        clearCalculation();  
+    }
     if (!operator) {
         firstNumber += event.target.textContent;
         displayCalc(firstNumber);
