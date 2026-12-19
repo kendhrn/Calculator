@@ -86,7 +86,12 @@ operatorsBtn.forEach((button) => {
 //calculate and display the result when = is pressed
 equalBtn.addEventListener("click", () => {
     result = operate(operator, Number(firstNumber), Number(secondNumber));
-    displayCalc(result);
+    if (result === undefined) {
+        displayCalc("Not today:)");
+        clearCalculation();
+    } else {
+        displayCalc(result);
+    }
 });
 
 //reset the calculator and show 0 when Clear is pressed
