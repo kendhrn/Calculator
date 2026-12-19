@@ -1,6 +1,9 @@
-let firstNumber;
-let operator;
-let secondNumber;
+const digitsBtn = document.querySelectorAll(".digit");
+const display = document.querySelector("#display");
+
+let firstNumber = "";
+let operator = "";
+let secondNumber = "";
 
 //function to perform addition
 function add(a, b) {
@@ -36,3 +39,17 @@ function operate(op, a, b) {
             break;
     }
 }
+
+function appendDigit(event) {
+    firstNumber += event.target.textContent;
+    displayCalc(firstNumber);
+}
+
+function displayCalc(value) {
+    display.textContent = value;
+}
+
+//loop over the content inside nodeList
+digitsBtn.forEach((button) => {
+    button.addEventListener("click", appendDigit);
+});
