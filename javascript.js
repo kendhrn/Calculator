@@ -90,6 +90,7 @@ equalBtn.addEventListener("click", () => {
         displayCalc("Not today:)");
         clearCalculation();
     } else {
+        if(!Number.isInteger(result)) result = Math.round(result*100000)/100000;
         displayCalc(result);
     }
 });
