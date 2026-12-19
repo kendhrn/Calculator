@@ -85,12 +85,16 @@ operatorsBtn.forEach((button) => {
 
 //calculate and display the result when = is pressed
 equalBtn.addEventListener("click", () => {
+    if (!(operator && firstNumber && secondNumber)) {
+        return;
+    }
     result = operate(operator, Number(firstNumber), Number(secondNumber));
     if (result === undefined) {
         displayCalc("Not today:)");
         clearCalculation();
     } else {
-        if(!Number.isInteger(result)) result = Math.round(result*100000)/100000;
+        if (!Number.isInteger(result))
+            result = Math.round(result * 100000) / 100000;
         displayCalc(result);
     }
 });
